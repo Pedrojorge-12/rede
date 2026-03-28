@@ -1,26 +1,52 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black:  #060a0f;
+  --ink:    #0a1520;
+  --navy:   #0f2035;
+  --mid:    #1c3a57;
+  --gold:   #c8861a;
+  --gold2:  #dfa03a;
+  --gold3:  #f0bd6a;
+  --chalk:  #f5f1eb;
+  --white:  #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Inter, sans-serif;
+  background: #060a0f;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+::selection { background: #c8861a; color: #060a0f; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #060a0f; }
+::-webkit-scrollbar-thumb { background: #c8861a; border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.8); }
+}
+@keyframes scFlow {
+  0%   { top: -60%; }
+  100% { top: 160%; }
+}
+@keyframes reelScroll {
+  to { transform: translateX(-50%); }
+}
+@keyframes waPop {
+  0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,.35); }
+  50%       { box-shadow: 0 8px 48px rgba(37,211,102,.65), 0 0 0 8px rgba(37,211,102,.08); }
 }
